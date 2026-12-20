@@ -3,10 +3,6 @@
 ### A Telegram bot for selling VPN services with automated management and VLESS delivery.
 
 <p align="center">
-  <img src="assets/images/multi_location.webp.png" alt="NR ONE VPN" width="720">
-</p>
-
-<p align="center">
   <a href="https://t.me/Nr_onev"><img src="https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
   <a href="https://t.me/NRONESEC"><img src="https://img.shields.io/badge/Telegram-Group-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Group"></a>
   <a href="https://github.com/NR-Vortex/NRONE/releases"><img src="https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=for-the-badge&label=Release" alt="Latest Release"></a>
