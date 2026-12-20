@@ -1,6 +1,30 @@
-# NR ONE VPN — سامانه فروش و مدیریت سرویس VPN
+# 🤖 NR ONE VPN
 
-![NR ONE VPN](assets/images/multi_location.webp.png)
+### A Telegram bot for selling VPN services with automated management and VLESS delivery.
+
+<p align="center">
+  <img src="assets/images/multi_location.webp.png" alt="NR ONE VPN" width="720">
+</p>
+
+<p align="center">
+  <a href="https://t.me/Nr_onev"><img src="https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
+  <a href="https://t.me/NRONESEC"><img src="https://img.shields.io/badge/Telegram-Group-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Group"></a>
+  <a href="https://github.com/NR-Vortex/NRONE/releases"><img src="https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=for-the-badge&label=Release" alt="Latest Release"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/NR-Vortex/NRONE/stargazers"><img src="https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518" alt="Stars"></a>
+  <a href="https://github.com/NR-Vortex/NRONE/network/members"><img src="https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square" alt="Forks"></a>
+  <a href="https://github.com/NR-Vortex/NRONE/issues"><img src="https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square" alt="Issues"></a>
+</p>
+
+**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[📖 مستندات](https://github.com/NR-Vortex/NRONE#readme)** · **[📢 کانال](https://t.me/Nr_onev)** · **[👥 گروه](https://t.me/NRONESEC)**
+
+---
+
+## معرفی فارسی
+
+**NR ONE VPN** یک ربات تلگرام برای فروش و مدیریت سرویس‌های VPN است که توسط **NR-Vortex** توسعه داده می‌شود.
 
 [![GitHub Stars](https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518)](https://github.com/NR-Vortex/NRONE/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/network/members)
