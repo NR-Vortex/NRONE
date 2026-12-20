@@ -26,6 +26,8 @@
 
 **NR ONE VPN** یک ربات تلگرام برای فروش و مدیریت سرویس‌های VPN است که توسط **NR-Vortex** توسعه داده می‌شود.
 
+[GitHub Stars](https://github.com/NR-Vortex/NRONE/stargazers) · [GitHub Forks](https://github.com/NR-Vortex/NRONE/network/members) · [GitHub Issues](https://github.com/NR-Vortex/NRONE/issues) · [Latest Release](https://github.com/NR-Vortex/NRONE/releases)
+
 [![GitHub Stars](https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518)](https://github.com/NR-Vortex/NRONE/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/network/members)
 [![GitHub Issues](https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/issues)
