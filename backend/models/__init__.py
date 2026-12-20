@@ -19,6 +19,7 @@ from backend.models.support_ticket import SupportTicket
 from backend.models.gift_code import GiftCode
 from backend.models.report_group import ReportGroup
 from backend.models.report_topic import ReportTopic
+from backend.models.bot_setting import BotSetting
 
 __all__ = [
     "User",
@@ -42,4 +43,5 @@ __all__ = [
     "GiftCode",
     "ReportGroup",
     "ReportTopic",
+    "BotSetting",
 ]

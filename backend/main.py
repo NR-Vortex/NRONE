@@ -6,6 +6,7 @@ import time
 from urllib.parse import parse_qsl
 
 from fastapi import FastAPI, Header, HTTPException
+from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
@@ -13,7 +14,7 @@ from backend.config import settings
 from backend.database import init_db, close_db
 from backend.database import AsyncSessionLocal
 from backend.config import is_admin
-from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup
+from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup, BotSetting
 
 # Register database models
 from backend import models
@@ -36,6 +37,34 @@ app = FastAPI(
 )
 
 app.mount("/miniapp", StaticFiles(directory="miniapp", html=True), name="miniapp")
+
+
+class SettingUpdate(BaseModel):
+    value: str
+
+
+@app.get("/api/admin/settings")
+async def admin_settings(x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(BotSetting).order_by(BotSetting.key))).all()
+    return [{"key": row.key, "value": row.value, "updated_at": row.updated_at.isoformat()} for row in rows]
+
+
+@app.put("/api/admin/settings/{key}")
+async def update_admin_setting(key: str, payload: SettingUpdate, x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    if not key or len(key) > 100:
+        raise HTTPException(status_code=400, detail="invalid setting key")
+    async with AsyncSessionLocal() as session:
+        row = await session.scalar(select(BotSetting).where(BotSetting.key == key))
+        if row is None:
+            row = BotSetting(key=key, value=payload.value)
+            session.add(row)
+        else:
+            row.value = payload.value
+        await session.commit()
+    return {"key": key, "value": payload.value, "saved": True}
 
 
 @app.get("/")
