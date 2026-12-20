@@ -3,6 +3,7 @@ from aiogram import Router, F
 from aiogram.types import CallbackQuery, Message
 from aiogram.filters import Command
 from aiogram.exceptions import TelegramBadRequest
+from backend.config import settings
 
 from backend.config import is_admin
 from bot.keyboards.admin import (
@@ -45,6 +46,8 @@ SECTIONS = {
     "finance": "💰 مدیریت مالی",
     "broadcast": "📣 پیام همگانی",
     "reports": "📊 گزارشات",
+    "system": "⚙️ تنظیمات سیستم",
+    "help": "📚 راهنمای مدیریت",
 }
 
 
@@ -121,6 +124,31 @@ async def admin_sections(callback: CallbackQuery):
         return
 
     if section in SECTIONS:
+        if section == "system":
+            await edit_admin_panel(
+                callback,
+                "⚙️ تنظیمات سیستم NR TEAM\n\n"
+                f"نسخه ربات: {settings.APP_VERSION}\n"
+                f"نام سیستم: {settings.APP_NAME}\n"
+                "پایگاه‌داده: SQLite\n"
+                "وضعیت اجرا: فعال\n\n"
+                "آپدیت امن از طریق دستور سرور انجام می‌شود:\n"
+                "<code>nrone update</code>",
+                admin_back_keyboard(),
+            )
+            return
+        if section == "help":
+            await edit_admin_panel(
+                callback,
+                "📚 راهنمای مدیریت NR TEAM\n\n"
+                "۱. ابتدا پنل VPN را ثبت و متصل کنید.\n"
+                "۲. محصولات و Inbound را بسازید.\n"
+                "۳. روش پرداخت را از امور مالی تنظیم کنید.\n"
+                "۴. گروه گزارش و پشتیبانی را متصل کنید.\n"
+                "۵. قبل از فروش، یک خرید آزمایشی انجام دهید.",
+                admin_back_keyboard(),
+            )
+            return
         await edit_admin_panel(
             callback,
             f"{SECTIONS[section]}\n\n"

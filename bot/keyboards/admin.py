@@ -53,6 +53,16 @@ def admin_main_keyboard():
             ],
             [
                 InlineKeyboardButton(
+                    text="⚙️ تنظیمات سیستم",
+                    callback_data="admin:system"
+                ),
+                InlineKeyboardButton(
+                    text="📚 راهنما",
+                    callback_data="admin:help"
+                ),
+            ],
+            [
+                InlineKeyboardButton(
                     text="🔴 خاموش کردن ربات",
                     callback_data="admin:shutdown"
                 ),
