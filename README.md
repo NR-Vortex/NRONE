@@ -1,110 +1,270 @@
-# 🚀 NR ONE VPN | NR TEAM
+# NR ONE VPN — سامانه فروش و مدیریت سرویس VPN
 
 ![NR ONE VPN](assets/images/multi_location.webp.png)
 
-> 🤖 ربات فروش خودکار VPN، مدیریت سرویس، پرداخت و پنل‌های VLESS در تلگرام
+سامانه‌ی **NR ONE VPN / NR TEAM** یک ربات تلگرام برای فروش، مدیریت و پشتیبانی سرویس‌های VPN است. هسته پروژه با Python و معماری Async ساخته شده و از SQLite، SQLAlchemy Async، aiogram و FastAPI استفاده می‌کند.
 
-| مشخصات | مقدار |
-|---|---|
-| 👨‍💻 سازنده | [NR-Vortex](https://github.com/NR-Vortex) |
-| 🏷 نام محصول | NR ONE VPN / NR TEAM |
-| 🐍 Backend | Python · aiogram · FastAPI |
-| 💾 دیتابیس | SQLite + SQLAlchemy Async |
-| 🌐 پروتکل | VLESS |
-| 🖥 پنل | Sanaei 3x-ui نسخه 3.0.0 به بالا |
-| 📦 مجوز | برای استفاده تجاری، شرایط پروژه را بررسی کنید |
+> این مستند وضعیت واقعی کد موجود را توضیح می‌دهد. اتصال نهایی ساخت Client در همه بیلدهای Sanaei باید روی همان پنل مقصد تست شود، چون Endpointهای Forkهای 3x-ui یکسان نیستند.
 
-## ✨ امکانات اصلی
+---
 
-| بخش | امکانات |
-|---|---|
-| 🛒 فروشگاه | آی‌پی ثابت، مولتی‌لوکیشن، پروکسی، محصول فعال/غیرفعال، حجم و مدت اعتبار |
-| 💳 پرداخت | روش‌های پرداخت، کارت‌به‌کارت، رسید تصویری، تأیید یا رد مدیر |
-| 💰 کیف پول | افزایش موجودی، کسر موجودی، تراکنش‌ها و گزارش مالی |
-| 🎁 کد هدیه | ساخت کد ۶ رقمی حروفی/عددی، مبلغ، تاریخ شروع و پایان، مصرف امن |
-| 👥 کاربران | جست‌وجو، مسدودسازی، فعال‌سازی، شارژ دستی و پرونده کامل کاربر |
-| 🎫 پشتیبانی | ثبت تیکت، پاسخ مدیر، پیام مستقیم و بستن تیکت |
-| 📢 پیام همگانی | متن، عکس، ویدیو، فایل و فوروارد برای کاربران ثبت‌شده |
-| 🔐 عضویت اجباری | کانال و گروه، Chat ID، لینک، فعال/غیرفعال و بررسی هنگام ورود |
-| 📊 گزارش‌ها | گروه گزارش، تاپیک‌های فارسی، خرید، پرداخت، کیف پول، پشتیبانی و خطاها |
-| 🎲 سرگرمی | بازی تاس با جایزه و محدودیت روزانه |
-| 🧩 Mini App | دامنه HTTPS قابل تنظیم برای پنل مدیریتی وب |
+## ۱. مشخصات فنی
 
-## 🖥 پشتیبانی پنل VPN
-
-NR ONE برای اتصال مدیریتی به پنل‌های **Sanaei 3x-ui نسخه 3.0.0+** طراحی شده است. مدیر می‌تواند از داخل ربات پنل را ثبت کند، نسخه و اتصال را بررسی کند، Inboundها را ببیند و محصول را به Inbound مناسب متصل کند.
-
-| قابلیت پنل | وضعیت زیرساخت |
-|---|---|
-| ثبت دامنه و پورت پنل | ✅ |
-| نام کاربری و رمز رمزنگاری‌شده | ✅ |
-| تشخیص نسخه حداقل 3.0.0 | ✅ |
-| نمایش Inboundهای موجود | ✅ |
-| اتصال محصول به Inbound | ✅ |
-| ساخت سرویس VLESS | 🧩 نیازمند تست API همان بیلد پنل |
-
-> ⚠️ Endpointهای Sanaei ممکن است در بیلدهای مختلف متفاوت باشند؛ قبل از فروش واقعی، اتصال API و ساخت سرویس را روی پنل مقصد تست کنید.
-
-## 📥 نصب مستقیم روی سرور
-
-### نصب خودکار لینوکس
-
-| مرحله | دستور |
-|---|---|
-| 1️⃣ دریافت نصب‌کننده | `curl -fsSL https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh -o /tmp/nrone-install.sh` |
-| 2️⃣ اجرای نصب | `sudo bash /tmp/nrone-install.sh` |
-| 3️⃣ وضعیت ربات | `sudo systemctl status nrone` |
-| 4️⃣ مشاهده لاگ | `sudo journalctl -u nrone -f` |
-
-نصب‌کننده به‌صورت مرحله‌ای توکن ربات، Chat ID مالک و دامنه Mini App را می‌گیرد؛ سپس Python، محیط مجازی، SQLite و سرویس دائمی را نصب می‌کند.
-
-## 🧰 اسکریپت‌های سرور
-
-| فایل | کاربرد | لینک |
+| لایه | فناوری | مسئولیت |
 |---|---|---|
-| `deploy/install.sh` | نصب کامل روی Ubuntu/Debian | [مشاهده](deploy/install.sh) |
-| `deploy/update.sh` | دریافت نسخه جدید و راه‌اندازی مجدد | [مشاهده](deploy/update.sh) |
-| `deploy/nrone.service` | سرویس systemd | [مشاهده](deploy/nrone.service) |
+| Telegram Bot | Python / aiogram 3 | منوها، FSM، پرداخت و ارتباط کاربر |
+| Persistence | SQLite | ذخیره کاربران، محصولات، سفارش‌ها و گزارش‌ها |
+| ORM | SQLAlchemy Async | مدل‌ها، Session و migrationهای اولیه |
+| HTTP/API | aiohttp / FastAPI | اتصال پنل و سرویس Mini App |
+| VPN Panel | Sanaei 3x-ui | مدیریت پنل، Inbound و Clientهای VLESS |
+| Runtime | systemd | اجرای دائمی، restart و لاگ سرویس |
+| Frontend | Mini App | محل توسعه پنل مدیریتی وب |
 
-## 🔄 آپدیت نسخه
+## ۲. معماری پروژه
 
-برای آپدیت دستی:
-
-```bash
-sudo bash /opt/nrone/deploy/update.sh
+```text
+NRONE/
+├── backend/
+│   ├── database.py           # Engine، Session و init_db
+│   ├── config.py             # تنظیمات محیطی
+│   ├── security.py           # رمزنگاری اطلاعات حساس
+│   ├── models/               # مدل‌های SQLAlchemy
+│   └── services/             # پرداخت، کیف پول، اشتراک و XUI
+├── bot/
+│   ├── bot.py                # نقطه ورود و ثبت Routerها
+│   ├── handlers/             # جریان‌های کاربری و مدیریت
+│   ├── keyboards/            # کیبوردهای Inline
+│   └── services/             # Force Join و Reporting
+├── assets/                   # تصاویر و فایل‌های رابط کاربری
+├── deploy/                   # نصب، update و systemd
+├── miniapp/                  # رابط Mini App
+└── data/                     # SQLite؛ خارج از Git
 ```
 
-در نسخه نهایی پنل مدیریت، مالک می‌تواند اعلان نسخه جدید را دریافت کند و پس از تأیید، سرویس برای چند دقیقه متوقف، کد جدید دریافت، وابستگی‌ها نصب و سرویس مجدداً فعال شود.
+## ۳. جریان کار کاربر
 
-## 🔐 امنیت و تنظیمات
+```text
+/start
+  │
+  ├─ ثبت/به‌روزرسانی User
+  ├─ بررسی عضویت اجباری
+  └─ نمایش منوی اصلی
+       │
+       ├─ انتخاب دسته محصول
+       ├─ نمایش محصولات فعال
+       ├─ انتخاب محصول و تعداد
+       ├─ ثبت نام کاربری و پیش‌فاکتور
+       ├─ انتخاب روش پرداخت
+       ├─ ارسال رسید یا پرداخت
+       └─ تأیید مدیر → ساخت سرویس → ارسال کانفیگ و QR
+```
 
-اطلاعات حساس در GitHub قرار نمی‌گیرد. فایل `.env` فقط روی سرور ساخته می‌شود:
+### مسیر تأیید پرداخت
+
+| مرحله | وضعیت سفارش | عملیات |
+|---|---|---|
+| ساخت پیش‌فاکتور | `pending` | مبلغ و محصول ذخیره می‌شود |
+| انتخاب پرداخت | `pending` | روش پرداخت به سفارش متصل می‌شود |
+| ارسال رسید | `proof_submitted` | فایل رسید و مشخصات کاربر ذخیره می‌شود |
+| تأیید مدیر | `approved` | فقط یک‌بار مجاز است |
+| ساخت سرویس | `provisioning` | پنل و Inbound انتخاب‌شده فراخوانی می‌شود |
+| تحویل | `active` | کانفیگ و QR برای کاربر ارسال می‌شود |
+| رد | `rejected` | پیام رد برای کاربر ارسال می‌شود |
+
+## ۴. امکانات پنل مدیریت
+
+| بخش | عملیات |
+|---|---|
+| کاربران | جست‌وجو با Chat ID، مشاهده پرونده، مسدود/آزاد، افزایش و کسر موجودی |
+| محصولات | دسته‌بندی، ساخت، ویرایش، حذف، فعال/غیرفعال، قیمت، حجم، مدت و Inbound |
+| پنل VPN | ثبت دامنه، پورت، نام کاربری، رمزنگاری رمز، تست اتصال و مشاهده Inbound |
+| مالی | روش پرداخت، رسیدها، تراکنش‌ها، گزارش دوره‌ای و کیف پول |
+| کد هدیه | کد ۶ رقمی، مبلغ، تاریخ اعتبار، سقف مصرف و فعال/غیرفعال |
+| پشتیبانی | تنظیم آیدی پشتیبان، ثبت تیکت، پاسخ و بستن تیکت |
+| پیام همگانی | متن، عکس، ویدیو، فایل و فوروارد با تأیید مدیر |
+| Force Join | ثبت کانال/گروه، Chat ID، لینک و وضعیت عضویت اجباری |
+| گزارش‌ها | اتصال گروه، ساخت Topic و ارسال رویدادهای تفکیک‌شده |
+| بازی | تاس روزانه و جایزه قابل تنظیم |
+
+## ۵. اتصال Sanaei 3x-ui
+
+مدیر از داخل ربات اطلاعات پنل را وارد می‌کند:
+
+| ورودی | توضیح |
+|---|---|
+| نام پنل | نام قابل تشخیص در مدیریت |
+| URL | دامنه، پورت و مسیر پایه پنل |
+| Username | نام کاربری API/پنل |
+| Password | در دیتابیس به‌صورت Fernet ذخیره می‌شود |
+| Version | فقط نسخه 3.0.0 به بالا پذیرفته می‌شود |
+| Inbound | محصول به Inbound انتخاب‌شده متصل می‌شود |
+
+پروتکل هدف VLESS است. قبل از استفاده تجاری باید این موارد روی پنل مقصد تست شوند:
+
+1. Login و Cookie/Session
+2. دریافت Inboundها
+3. ساخت Client با UUID مستقل
+4. حجم و تاریخ انقضا
+5. ساخت لینک VLESS
+6. ساخت QR
+7. تمدید، غیرفعال‌سازی و حذف Client
+
+## ۶. نصب روی Ubuntu/Debian
+
+### نصب سریع
+
+```bash
+sudo apt update && sudo apt install -y curl
+curl -fsSL https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh -o /tmp/nrone-install.sh
+sudo bash /tmp/nrone-install.sh
+```
+
+### اطلاعاتی که نصب‌کننده می‌گیرد
+
+| ورودی | اجباری | کاربرد |
+|---|---:|---|
+| Repository URL | خیر | پیش‌فرض مخزن رسمی NRONE |
+| `BOT_TOKEN` | بله | اجرای ربات تلگرام |
+| `OWNER_CHAT_ID` | بله | مالک و مدیر اصلی |
+| `MINIAPP_DOMAIN` | خیر | دامنه HTTPS Mini App |
+
+### کاری که نصب‌کننده انجام می‌دهد
+
+```text
+apt packages
+   ↓
+clone/update repository
+   ↓
+create Python venv
+   ↓
+install dependencies
+   ↓
+create .env with mode 600
+   ↓
+create data/ and SQLite tables
+   ↓
+install nrone.service
+   ↓
+enable + start systemd
+```
+
+### کنترل سرویس
+
+```bash
+sudo systemctl status nrone
+sudo systemctl restart nrone
+sudo systemctl stop nrone
+sudo journalctl -u nrone -f
+```
+
+## ۷. تنظیمات محیطی
+
+فایل `.env` فقط روی سرور ایجاد می‌شود و نباید در Git commit شود:
 
 ```env
-BOT_TOKEN=توکن_ربات
+APP_NAME=NR TEAM
+APP_VERSION=1.0.0
+DEBUG=false
+DATABASE_URL=sqlite+aiosqlite:///./data/bot.db
+BOT_TOKEN=123456:REPLACE_ME
 ADMIN_IDS=123456789
 OWNER_CHAT_ID=123456789
 MINIAPP_DOMAIN=https://admin.example.com
-PANEL_ENCRYPTION_KEY=کلید_Fernet
+PANEL_ENCRYPTION_KEY=REPLACE_WITH_FERNET_KEY
 ```
 
-ساخت کلید رمزنگاری:
+ساخت کلید Fernet:
 
 ```bash
 ./.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-## 🌐 Mini App مدیریتی
+## ۸. به‌روزرسانی نسخه
 
-Mini App باید روی HTTPS سرو شود. مقدار دامنه در `MINIAPP_DOMAIN` قرار می‌گیرد و برای استفاده واقعی باید reverse proxy مانند Nginx و گواهی TLS تنظیم شود.
+به‌روزرسانی دستی:
 
-## 🔗 لینک‌ها
+```bash
+sudo bash /opt/nrone/deploy/update.sh
+```
 
-- 📦 [مخزن اصلی NRONE](https://github.com/NR-Vortex/NRONE)
-- 🛠 [نصب‌کننده مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)
-- 🔄 [اسکریپت آپدیت](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/update.sh)
-- 👨‍💻 [صفحه سازنده](https://github.com/NR-Vortex)
+این اسکریپت سرویس را متوقف می‌کند، با `git pull --ff-only` نسخه را می‌گیرد، وابستگی‌ها را نصب و سرویس را دوباره اجرا می‌کند.
 
-## 💙 حمایت و توسعه
+### روند پیشنهادی آپدیت داخل ربات
 
-این پروژه برای مدیریت متمرکز فروش VPN، کاهش خطای انسانی و ارائه تجربه ساده به مشتریان طراحی شده است. برای توسعه، Issue یا Pull Request در GitHub ایجاد کنید.
+```text
+مالک دکمه آپدیت را می‌زند
+        ↓
+تأیید نهایی + هشدار خاموشی
+        ↓
+backup دیتابیس و .env
+        ↓
+stop service
+        ↓
+pull + install + migration
+        ↓
+start + health check
+        ↓
+گزارش موفق/ناموفق به مالک
+```
+
+> اجرای خودکار آپدیت فقط باید برای `OWNER_CHAT_ID` فعال باشد و قبل از production حتماً روی سرور آزمایشی تست شود.
+
+## ۹. Mini App مدیریتی
+
+Mini App باید روی HTTPS سرو شود و دامنه آن در `.env` ثبت شود:
+
+```env
+MINIAPP_DOMAIN=https://admin.example.com
+```
+
+برای production لازم است:
+
+1. دامنه به IP سرور اشاره کند.
+2. Nginx یا reverse proxy نصب شود.
+3. SSL با Let's Encrypt فعال شود.
+4. فقط داده‌های مجاز کاربر از طریق Telegram WebApp validation پذیرفته شود.
+5. توکن Bot و Session در Frontend قرار نگیرد.
+
+## ۱۰. پشتیبان‌گیری و بازیابی
+
+```bash
+sudo systemctl stop nrone
+sudo cp /opt/nrone/data/bot.db /opt/nrone/data/bot.db.backup
+sudo cp /opt/nrone/.env /opt/nrone/.env.backup
+sudo systemctl start nrone
+```
+
+حداقل روزانه از `data/bot.db`، `.env` و تنظیمات reverse proxy نسخه پشتیبان بگیرید.
+
+## ۱۱. عیب‌یابی سریع
+
+| خطا | بررسی |
+|---|---|
+| ربات اجرا نمی‌شود | `journalctl -u nrone -n 100` و مقدار `BOT_TOKEN` |
+| دیتابیس ساخته نمی‌شود | مجوز نوشتن مسیر `data/` و صحت `DATABASE_URL` |
+| پنل وصل نمی‌شود | URL، مسیر پایه، SSL، نسخه پنل و دسترسی API |
+| Inboundها خالی‌اند | Login موفق و Endpoint بیلد Sanaei بررسی شود |
+| Mini App باز نمی‌شود | HTTPS، دامنه، Nginx و مقدار `MINIAPP_DOMAIN` |
+| کاربر پیام نمی‌گیرد | Bot بلاک نباشد و `User.is_active` بررسی شود |
+
+## ۱۲. لینک‌ها
+
+| مورد | لینک |
+|---|---|
+| مخزن | [NR-Vortex/NRONE](https://github.com/NR-Vortex/NRONE) |
+| نصب مستقیم | [install.sh](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh) |
+| آپدیت | [update.sh](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/update.sh) |
+| سرویس systemd | [nrone.service](https://github.com/NR-Vortex/NRONE/blob/master/deploy/nrone.service) |
+| سازنده | [NR-Vortex](https://github.com/NR-Vortex) |
+
+## ۱۳. چک‌لیست production
+
+- [ ] `.env` و دیتابیس در GitHub نیستند.
+- [ ] توکن قبلی در صورت افشا revoke شده است.
+- [ ] `PANEL_ENCRYPTION_KEY` تنظیم و backup شده است.
+- [ ] Chat ID مالک درست است.
+- [ ] پنل Sanaei با Endpointهای همان بیلد تست شده است.
+- [ ] دامنه Mini App با HTTPS فعال است.
+- [ ] backup روزانه SQLite فعال است.
+- [ ] مسیر تأیید پرداخت و جلوگیری از تأیید تکراری تست شده است.
+- [ ] ساخت، تمدید و ابطال Client روی پنل آزمایشی بررسی شده است.
