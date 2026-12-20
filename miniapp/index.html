@@ -15,7 +15,12 @@
     <div class="card"><span class="label">🛍 اشتراک‌ها</span><strong id="subscriptions" class="value">—</strong></div>
     <div class="card"><span class="label">💳 تراکنش‌ها</span><strong id="transactions" class="value">—</strong></div>
   </section><div id="notice" class="card notice">⏳ در حال دریافت آمار...</div>
+  <nav class="card" style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+    <button onclick="loadTable('users')">👥 کاربران</button><button onclick="loadTable('products')">📦 محصولات</button><button onclick="loadTable('panels')">🖥 پنل‌ها</button>
+  </nav>
+  <section id="table" class="card notice" style="margin-top:18px">یک بخش را انتخاب کنید.</section>
 </main><script>
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-async function loadSummary(){const id=tg?.initDataUnsafe?.user?.id;if(!id){document.querySelector('#notice').textContent='این صفحه باید از داخل Telegram WebApp باز شود.';return}try{const r=await fetch('/api/admin/summary',{headers:{'X-Admin-Id':String(id)}});if(!r.ok)throw Error('دسترسی مدیر تأیید نشد');const d=await r.json();for(const k of ['users','products','subscriptions','transactions'])document.querySelector('#'+k).textContent=d[k].toLocaleString('fa-IR');document.querySelector('#notice').textContent=`✅ نسخه ${d.version} · اطلاعات با موفقیت دریافت شد.`}catch(e){document.querySelector('#notice').textContent='❌ '+e.message}}loadSummary();
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const headers=()=>({'X-Telegram-Init-Data':tg?.initData||''});
+async function loadSummary(){if(!tg?.initData){document.querySelector('#notice').textContent='این صفحه باید از داخل Telegram WebApp باز شود.';return}try{const r=await fetch('/api/admin/summary',{headers:headers()});if(!r.ok)throw Error('دسترسی مدیر تأیید نشد');const d=await r.json();for(const k of ['users','products','subscriptions','transactions'])document.querySelector('#'+k).textContent=d[k].toLocaleString('fa-IR');document.querySelector('#notice').textContent=`✅ نسخه ${d.version} · اطلاعات با موفقیت دریافت شد.`}catch(e){document.querySelector('#notice').textContent='❌ '+e.message}}loadSummary();
+async function loadTable(kind){const box=document.querySelector('#table');box.textContent='⏳ در حال دریافت...';try{const r=await fetch('/api/admin/'+kind,{headers:headers()});if(!r.ok)throw Error('دسترسی رد شد');const rows=await r.json();if(!rows.length){box.textContent='موردی پیدا نشد.';return}box.innerHTML=rows.map(x=>`<div style="padding:12px 0;border-bottom:1px solid #20314d">${kind==='users'?`👤 ${x.full_name||'-'} · <code>${x.telegram_id}</code> · 💰 ${x.balance.toLocaleString('fa-IR')}`:kind==='products'?`📦 ${x.name} · ${x.price.toLocaleString('fa-IR')} تومان · ${x.is_active?'🟢':'🔴'}`:`🖥 ${x.name} · ${x.is_connected?'🟢 متصل':'🔴 قطع'} · ${x.panel_url}`}</div>`).join('')}catch(e){box.textContent='❌ '+e.message}}
 </script></body></html>
