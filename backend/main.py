@@ -14,7 +14,8 @@ from backend.config import settings
 from backend.database import init_db, close_db
 from backend.database import AsyncSessionLocal
 from backend.config import is_admin
-from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup, BotSetting
+from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup, BotSetting, AdminRole, AdminPermission, AdminAssignment, AuditLog
+from backend.services.rbac import has_permission
 
 # Register database models
 from backend import models
@@ -105,6 +106,46 @@ def require_admin(init_data: str | None) -> int:
     if not is_admin(telegram_id):
         raise HTTPException(status_code=403, detail="admin access required")
     return telegram_id
+
+
+async def require_permission(init_data: str | None, permission: str) -> int:
+    telegram_id = require_admin(init_data)
+    async with AsyncSessionLocal() as session:
+        if not await has_permission(session, telegram_id, permission):
+            raise HTTPException(status_code=403, detail="permission required: " + permission)
+    return telegram_id
+
+
+@app.get("/api/admin/rbac/roles")
+async def list_roles(x_telegram_init_data: str | None = Header(default=None)):
+    await require_permission(x_telegram_init_data, "roles.manage")
+    async with AsyncSessionLocal() as session:
+        roles = (await session.scalars(select(AdminRole).order_by(AdminRole.id))).all()
+    return [{"id": r.id, "name": r.name, "description": r.description, "is_system": r.is_system} for r in roles]
+
+
+@app.get("/api/admin/rbac/permissions")
+async def list_permissions(x_telegram_init_data: str | None = Header(default=None)):
+    await require_permission(x_telegram_init_data, "roles.manage")
+    async with AsyncSessionLocal() as session:
+        permissions = (await session.scalars(select(AdminPermission).order_by(AdminPermission.code))).all()
+    return [{"id": p.id, "code": p.code, "description": p.description} for p in permissions]
+
+
+@app.get("/api/admin/rbac/admins")
+async def list_admins(x_telegram_init_data: str | None = Header(default=None)):
+    await require_permission(x_telegram_init_data, "roles.manage")
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(AdminAssignment).order_by(AdminAssignment.telegram_id))).all()
+    return [{"id": a.id, "telegram_id": a.telegram_id, "role_id": a.role_id, "is_active": a.is_active} for a in rows]
+
+
+@app.get("/api/admin/audit")
+async def list_audit(limit: int = 100, x_telegram_init_data: str | None = Header(default=None)):
+    await require_permission(x_telegram_init_data, "audit.view")
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(min(max(limit, 1), 200)))).all()
+    return [{"id": a.id, "actor_telegram_id": a.actor_telegram_id, "action": a.action, "target_type": a.target_type, "target_id": a.target_id, "result": a.result, "created_at": a.created_at.isoformat()} for a in rows]
 
 
 @app.get("/api/admin/summary")
