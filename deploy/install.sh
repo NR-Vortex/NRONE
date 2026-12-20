@@ -32,6 +32,7 @@ EOF
 chmod 600 .env
 mkdir -p data logs
 install -m 0644 deploy/nrone.service /etc/systemd/system/${SERVICE_NAME}.service
+install -m 0755 deploy/nrone-cli.sh /usr/local/bin/nrone
 sed -i "s|__APP_DIR__|${APP_DIR}|g" /etc/systemd/system/${SERVICE_NAME}.service
 systemctl daemon-reload
 systemctl enable --now "${SERVICE_NAME}"
