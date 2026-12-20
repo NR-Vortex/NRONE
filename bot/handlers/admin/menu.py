@@ -51,6 +51,11 @@ SECTIONS = {
 @router.message(Command("admin"))
 async def admin_panel(message: Message):
     if not is_admin(message.from_user.id):
+        await message.answer(
+            "⛔ دسترسی ندارید.\n\n"
+            f"Chat ID شما: <code>{message.from_user.id}</code>\n"
+            "این Chat ID را در ADMIN_IDS سرور قرار دهید."
+        )
         return
 
     await show_admin_panel(
