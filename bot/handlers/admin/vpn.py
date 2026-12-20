@@ -102,10 +102,115 @@ async def vpn_list(callback: CallbackQuery):
     async with AsyncSessionLocal() as session:
         panels = (await session.scalars(select(VpnPanel).order_by(VpnPanel.id.desc()))).all()
     text = "📋 پنل‌های ثبت‌شده\n\n" + ("\n".join(f"{'🟢' if p.is_enabled else '🔴'} {p.name} | {'فعال' if p.is_enabled else 'خاموش'} | اتصال: {'🟢' if p.is_connected else '🔴'}" for p in panels) if panels else "پنلی ثبت نشده است.")
-    rows = [[InlineKeyboardButton(text=f"✏️ ویرایش {p.name}", callback_data=f"admin:vpn:edit:{p.id}")] for p in panels]
+    rows = []
+    for p in panels:
+        rows.append([InlineKeyboardButton(text=f"🖥 {p.name}", callback_data=f"admin:vpn:view:{p.id}")])
     rows.append([InlineKeyboardButton(text="🔙 بازگشت", callback_data="admin:vpn")])
     await callback.message.edit_text(text, reply_markup=InlineKeyboardMarkup(inline_keyboard=rows))
     await callback.answer()
+
+
+@router.callback_query(F.data.startswith("admin:vpn:view:"))
+async def vpn_view(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
+    panel_id = int(callback.data.rsplit(":", 1)[1])
+    async with AsyncSessionLocal() as session:
+        panel = await session.get(VpnPanel, panel_id)
+    if panel is None:
+        await callback.answer("پنل پیدا نشد.", show_alert=True)
+        return
+    status = "🟢 فعال" if panel.is_enabled else "🔴 خاموش"
+    connection = "🟢 متصل" if panel.is_connected else "🔴 قطع"
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🔄 تست اتصال", callback_data=f"admin:vpn:test:{panel.id}")],
+        [InlineKeyboardButton(text="✏️ ویرایش", callback_data=f"admin:vpn:edit:{panel.id}")],
+        [InlineKeyboardButton(text="🔴 خاموش کردن" if panel.is_enabled else "🟢 فعال کردن", callback_data=f"admin:vpn:toggle:{panel.id}")],
+        [InlineKeyboardButton(text="🗑 حذف پنل", callback_data=f"admin:vpn:delete:{panel.id}")],
+        [InlineKeyboardButton(text="🔙 بازگشت", callback_data="admin:vpn:list")],
+    ])
+    await callback.message.edit_text(
+        f"🖥 <b>{panel.name}</b>\n\n🌐 آدرس: {panel.panel_url}\n"
+        f"📦 نسخه: {panel.version or 'نامشخص'}\n⚙️ وضعیت: {status}\n🔌 اتصال: {connection}",
+        reply_markup=keyboard,
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data.startswith("admin:vpn:test:"))
+async def vpn_test(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
+    panel_id = int(callback.data.rsplit(":", 1)[1])
+    async with AsyncSessionLocal() as session:
+        panel = await session.get(VpnPanel, panel_id)
+        if panel is None:
+            await callback.answer("پنل پیدا نشد.", show_alert=True)
+            return
+        try:
+            client = XUIClient(panel.panel_url, panel.username, decrypt_password(panel.password))
+            await client.connect()
+            await client.get_inbounds()
+            await client.close()
+            panel.is_connected = True
+            await session.commit()
+        except Exception as exc:
+            panel.is_connected = False
+            await session.commit()
+            await callback.answer(f"❌ اتصال ناموفق: {str(exc)[:180]}", show_alert=True)
+            return
+    await callback.answer("✅ اتصال پنل موفق بود.", show_alert=True)
+    callback.data = f"admin:vpn:view:{panel_id}"
+    await vpn_view(callback)
+
+
+@router.callback_query(F.data.startswith("admin:vpn:toggle:"))
+async def vpn_toggle(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
+    panel_id = int(callback.data.rsplit(":", 1)[1])
+    async with AsyncSessionLocal() as session:
+        panel = await session.get(VpnPanel, panel_id)
+        if panel is None:
+            await callback.answer("پنل پیدا نشد.", show_alert=True)
+            return
+        panel.is_enabled = not panel.is_enabled
+        await session.commit()
+    callback.data = f"admin:vpn:view:{panel_id}"
+    await vpn_view(callback)
+
+
+@router.callback_query(F.data.startswith("admin:vpn:delete:"))
+async def vpn_delete_request(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
+    panel_id = int(callback.data.rsplit(":", 1)[1])
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✅ بله، حذف شود", callback_data=f"admin:vpn:delete_confirm:{panel_id}")],
+        [InlineKeyboardButton(text="❌ انصراف", callback_data=f"admin:vpn:view:{panel_id}")],
+    ])
+    await callback.message.edit_text("⚠️ حذف پنل فقط اطلاعات اتصال را حذف می‌کند. ادامه می‌دهید؟", reply_markup=keyboard)
+    await callback.answer()
+
+
+@router.callback_query(F.data.startswith("admin:vpn:delete_confirm:"))
+async def vpn_delete_confirm(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
+    panel_id = int(callback.data.rsplit(":", 1)[1])
+    async with AsyncSessionLocal() as session:
+        panel = await session.get(VpnPanel, panel_id)
+        if panel:
+            await session.delete(panel)
+            await session.commit()
+    await callback.answer("پنل حذف شد.", show_alert=True)
+    callback.data = "admin:vpn:list"
+    await vpn_list(callback)
 
 @router.callback_query(F.data.startswith("admin:vpn:edit:"))
 async def vpn_edit_start(callback: CallbackQuery, state: FSMContext):
