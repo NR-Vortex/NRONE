@@ -6,7 +6,9 @@ DEFAULT_PERMISSIONS = (
     "users.view", "users.edit", "users.ban", "payments.view", "payments.approve",
     "payments.reject", "servers.view", "servers.manage", "products.view",
     "products.manage", "orders.view", "orders.manage", "settings.manage",
-    "audit.view", "roles.manage",
+    "audit.view", "roles.manage", "settings.view", "users.manage",
+    "payments.manage", "panels.view", "panels.manage", "tickets.view",
+    "tickets.manage", "reports.view",
 )
 
 

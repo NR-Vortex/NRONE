@@ -66,7 +66,7 @@ async def admin_logout(x_admin_session: str | None = Header(default=None)):
 
 @app.get("/api/admin/settings")
 async def admin_settings(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "settings.view")
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(BotSetting).order_by(BotSetting.key))).all()
     return [{"key": row.key, "value": row.value, "updated_at": row.updated_at.isoformat()} for row in rows]
@@ -74,7 +74,7 @@ async def admin_settings(x_telegram_init_data: str | None = Header(default=None,
 
 @app.put("/api/admin/settings/{key}")
 async def update_admin_setting(key: str, payload: SettingUpdate, x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "settings.manage")
     if not key or len(key) > 100:
         raise HTTPException(status_code=400, detail="invalid setting key")
     async with AsyncSessionLocal() as session:
@@ -156,7 +156,7 @@ async def list_audit(limit: int = 100, x_telegram_init_data: str | None = Header
 
 @app.get("/api/admin/summary")
 async def admin_summary(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "reports.view")
     async with AsyncSessionLocal() as session:
         users = await session.scalar(select(func.count(User.id))) or 0
         products = await session.scalar(select(func.count(Product.id)).where(Product.is_active.is_(True))) or 0
@@ -167,7 +167,7 @@ async def admin_summary(x_telegram_init_data: str | None = Header(default=None, 
 
 @app.get("/api/admin/users")
 async def admin_users(limit: int = 50, offset: int = 0, x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "users.view")
     limit = min(max(limit, 1), 100)
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(User).order_by(User.id.desc()).offset(offset).limit(limit))).all()
@@ -176,7 +176,7 @@ async def admin_users(limit: int = 50, offset: int = 0, x_telegram_init_data: st
 
 @app.get("/api/admin/products")
 async def admin_products(limit: int = 100, x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "products.view")
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(Product).order_by(Product.sort_order, Product.id.desc()).limit(min(max(limit, 1), 100)))).all()
     return [{"id": p.id, "name": p.name, "service_type": p.service_type, "price": p.price, "traffic_gb": p.traffic_limit_gb, "duration_days": p.duration_days, "is_active": p.is_active, "server_id": p.server_id, "inbound_name": p.inbound_name} for p in rows]
@@ -184,7 +184,7 @@ async def admin_products(limit: int = 100, x_telegram_init_data: str | None = He
 
 @app.get("/api/admin/panels")
 async def admin_panels(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "panels.view")
     from backend.models import VpnPanel
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(VpnPanel).order_by(VpnPanel.id.desc()))).all()
@@ -193,7 +193,7 @@ async def admin_panels(x_telegram_init_data: str | None = Header(default=None, a
 
 @app.get("/api/admin/transactions")
 async def admin_transactions(limit: int = 100, x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "payments.view")
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(WalletTransaction).order_by(WalletTransaction.id.desc()).limit(min(max(limit, 1), 100)))).all()
     return [{"id": t.id, "user_id": t.user_id, "amount": t.amount, "type": t.transaction_type, "description": t.description, "created_at": t.created_at.isoformat()} for t in rows]
@@ -201,7 +201,7 @@ async def admin_transactions(limit: int = 100, x_telegram_init_data: str | None 
 
 @app.get("/api/admin/gifts")
 async def admin_gifts(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "payments.view")
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(GiftCode).order_by(GiftCode.id.desc()))).all()
     return [{"id": g.id, "code": g.code, "amount": g.amount, "is_active": g.is_active, "used": g.used_count, "max_uses": g.max_uses, "expires_at": g.expires_at.isoformat() if g.expires_at else None} for g in rows]
@@ -209,7 +209,7 @@ async def admin_gifts(x_telegram_init_data: str | None = Header(default=None, al
 
 @app.get("/api/admin/tickets")
 async def admin_tickets(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "tickets.view")
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(SupportTicket).order_by(SupportTicket.id.desc()).limit(100))).all()
     return [{"id": t.id, "user_id": t.user_id, "message": t.message, "status": t.status, "created_at": t.created_at.isoformat()} for t in rows]
@@ -217,7 +217,7 @@ async def admin_tickets(x_telegram_init_data: str | None = Header(default=None, 
 
 @app.get("/api/admin/report-group")
 async def admin_report_group(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    await require_admin(x_telegram_init_data)
+    await require_permission(x_telegram_init_data, "reports.view")
     async with AsyncSessionLocal() as session:
         group = await session.scalar(select(ReportGroup).where(ReportGroup.is_active.is_(True)).limit(1))
     return {"connected": bool(group), "chat_id": group.chat_id if group else None, "title": group.title if group else None}
