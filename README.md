@@ -18,8 +18,6 @@
 
 <br>
 
-**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[🚀 نسخه‌ها](https://github.com/NR-Vortex/NRONE/releases)** · **[🐞 گزارش خطا](https://github.com/NR-Vortex/NRONE/issues)**
-
 </div>
 
 ---
@@ -38,19 +36,24 @@
 [![Sanaei 3x-ui](https://img.shields.io/badge/Panel-Sanaei%203x--ui-263238?style=flat-square)](https://github.com/MHSanaei/3x-ui)
 [![VLESS](https://img.shields.io/badge/Protocol-VLESS-7B1FA2?style=flat-square)](https://www.v2fly.org/)
 
-**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[📖 مستندات](https://github.com/NR-Vortex/NRONE#readme)** · **[📢 کانال](https://t.me/Nr_onev)** · **[👥 گروه](https://t.me/NRONESEC)** · **[🐞 گزارش خطا](https://github.com/NR-Vortex/NRONE/issues)** · **[🚀 نسخه‌ها](https://github.com/NR-Vortex/NRONE/releases)**
-
 سامانه‌ی **NR ONE VPN / NR TEAM** یک ربات تلگرام برای فروش، مدیریت و پشتیبانی سرویس‌های VPN است. هسته پروژه با Python و معماری Async ساخته شده و از SQLite، SQLAlchemy Async، aiogram و FastAPI استفاده می‌کند.
 
-## فهرست راهنما
+## 📚 Contents
 
-- [نصب سریع](#نصب-سریع-از-همینجا-شروع-کنید)
-- [بعد از نصب چه کار کنیم؟](#بعد-از-نصب-چه-کار-کنیم)
-- [دستورات مدیریت سرور](#دستورات-مدیریت-سرور)
-- [معماری و جریان کار](#۲-معماری-پروژه)
-- [امکانات پنل مدیریت](#۴-امکانات-پنل-مدیریت)
-- [اتصال Sanaei 3x-ui](#۵-اتصال-sanaei-3x-ui)
-- [امنیت، بکاپ و عیب‌یابی](#امنیت-و-تنظیمات)
+- [Overview](#معرفی-فارسی)
+- [Documentation](#مستندات-و-راهنما)
+- [Supported Panels](#۵-اتصال-sanaei-3x-ui)
+- [Payment and Wallet](#جریان-کار-کاربر)
+- [Features](#۴-امکانات-پنل-مدیریت)
+- [Installation](#نصب-سریع-از-همینجا-شروع-کنید)
+- [Command Line](#دستورات-مدیریت-سرور)
+- [Mini App](#۹-mini-app-مدیریتی)
+- [Backup and Recovery](#۱۰-پشتیبانگیری-و-بازیابی)
+- [Troubleshooting](#۱۱-عیبیابی-سریع)
+- [Changelog](https://github.com/NR-Vortex/NRONE/blob/master/CHANGELOG.md)
+- [Releases](https://github.com/NR-Vortex/NRONE/releases)
+
+## مستندات و راهنما
 
 > این مستند وضعیت واقعی کد موجود را توضیح می‌دهد. اتصال نهایی ساخت Client در همه بیلدهای Sanaei باید روی همان پنل مقصد تست شود، چون Endpointهای Forkهای 3x-ui یکسان نیستند.
 
