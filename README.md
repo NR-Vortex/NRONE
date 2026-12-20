@@ -2,6 +2,17 @@
 
 ![NR ONE VPN](assets/images/multi_location.webp.png)
 
+[![GitHub Stars](https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518)](https://github.com/NR-Vortex/NRONE/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/issues)
+[![Latest Release](https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=flat-square&label=release)](https://github.com/NR-Vortex/NRONE/releases)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Telegram Bot](https://img.shields.io/badge/Telegram-Bot-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://telegram.org/)
+[![Sanaei 3x-ui](https://img.shields.io/badge/Panel-Sanaei%203x--ui-263238?style=flat-square)](https://github.com/MHSanaei/3x-ui)
+[![VLESS](https://img.shields.io/badge/Protocol-VLESS-7B1FA2?style=flat-square)](https://www.v2fly.org/)
+
+**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[📖 مستندات](https://github.com/NR-Vortex/NRONE#readme)** · **[🐞 گزارش خطا](https://github.com/NR-Vortex/NRONE/issues)** · **[🚀 نسخه‌ها](https://github.com/NR-Vortex/NRONE/releases)**
+
 سامانه‌ی **NR ONE VPN / NR TEAM** یک ربات تلگرام برای فروش، مدیریت و پشتیبانی سرویس‌های VPN است. هسته پروژه با Python و معماری Async ساخته شده و از SQLite، SQLAlchemy Async، aiogram و FastAPI استفاده می‌کند.
 
 ## فهرست راهنما
