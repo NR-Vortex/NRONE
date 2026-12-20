@@ -14,6 +14,7 @@ class Settings(BaseSettings):
 
     # کلید رمزنگاری اطلاعات حساس پنل‌ها
     PANEL_ENCRYPTION_KEY: str = ""
+    MINIAPP_DOMAIN: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

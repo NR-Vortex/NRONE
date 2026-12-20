@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NR TEAM Admin</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--card:#111c2f;--accent:#18b7ff;--muted:#91a4bf}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#f5f8ff}main{max-width:900px;margin:auto;padding:24px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}h1{margin:0;font-size:24px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.card{background:var(--card);border:1px solid #20314d;border-radius:16px;padding:18px;box-shadow:0 8px 24px #0003}.label{color:var(--muted);font-size:13px}.value{display:block;font-size:28px;margin-top:10px;color:var(--accent)}.notice{margin-top:18px;line-height:1.9}button{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#00121c;font-weight:bold;cursor:pointer}
+  </style>
+</head>
+<body><main>
+  <header><div><h1>⚙️ پنل مدیریت NR TEAM</h1><span class="muted">NR ONE VPN · Mini App</span></div><button onclick="loadSummary()">🔄 بروزرسانی</button></header>
+  <section class="grid">
+    <div class="card"><span class="label">👥 کاربران</span><strong id="users" class="value">—</strong></div>
+    <div class="card"><span class="label">📦 محصولات فعال</span><strong id="products" class="value">—</strong></div>
+    <div class="card"><span class="label">🛍 اشتراک‌ها</span><strong id="subscriptions" class="value">—</strong></div>
+    <div class="card"><span class="label">💳 تراکنش‌ها</span><strong id="transactions" class="value">—</strong></div>
+  </section><div id="notice" class="card notice">⏳ در حال دریافت آمار...</div>
+</main><script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+async function loadSummary(){const id=tg?.initDataUnsafe?.user?.id;if(!id){document.querySelector('#notice').textContent='این صفحه باید از داخل Telegram WebApp باز شود.';return}try{const r=await fetch('/api/admin/summary',{headers:{'X-Admin-Id':String(id)}});if(!r.ok)throw Error('دسترسی مدیر تأیید نشد');const d=await r.json();for(const k of ['users','products','subscriptions','transactions'])document.querySelector('#'+k).textContent=d[k].toLocaleString('fa-IR');document.querySelector('#notice').textContent=`✅ نسخه ${d.version} · اطلاعات با موفقیت دریافت شد.`}catch(e){document.querySelector('#notice').textContent='❌ '+e.message}}loadSummary();
+</script></body></html>
