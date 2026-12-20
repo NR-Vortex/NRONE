@@ -13,7 +13,7 @@ from backend.config import settings
 from backend.database import init_db, close_db
 from backend.database import AsyncSessionLocal
 from backend.config import is_admin
-from backend.models import User, Product, Subscription, WalletTransaction
+from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup
 
 # Register database models
 from backend import models
@@ -113,3 +113,35 @@ async def admin_panels(x_telegram_init_data: str | None = Header(default=None)):
     async with AsyncSessionLocal() as session:
         rows = (await session.scalars(select(VpnPanel).order_by(VpnPanel.id.desc()))).all()
     return [{"id": p.id, "name": p.name, "panel_url": p.panel_url, "version": p.version, "is_enabled": p.is_enabled, "is_connected": p.is_connected} for p in rows]
+
+
+@app.get("/api/admin/transactions")
+async def admin_transactions(limit: int = 100, x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(WalletTransaction).order_by(WalletTransaction.id.desc()).limit(min(max(limit, 1), 100)))).all()
+    return [{"id": t.id, "user_id": t.user_id, "amount": t.amount, "type": t.transaction_type, "description": t.description, "created_at": t.created_at.isoformat()} for t in rows]
+
+
+@app.get("/api/admin/gifts")
+async def admin_gifts(x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(GiftCode).order_by(GiftCode.id.desc()))).all()
+    return [{"id": g.id, "code": g.code, "amount": g.amount, "is_active": g.is_active, "used": g.used_count, "max_uses": g.max_uses, "expires_at": g.expires_at.isoformat() if g.expires_at else None} for g in rows]
+
+
+@app.get("/api/admin/tickets")
+async def admin_tickets(x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    async with AsyncSessionLocal() as session:
+        rows = (await session.scalars(select(SupportTicket).order_by(SupportTicket.id.desc()).limit(100))).all()
+    return [{"id": t.id, "user_id": t.user_id, "message": t.message, "status": t.status, "created_at": t.created_at.isoformat()} for t in rows]
+
+
+@app.get("/api/admin/report-group")
+async def admin_report_group(x_telegram_init_data: str | None = Header(default=None)):
+    require_admin(x_telegram_init_data)
+    async with AsyncSessionLocal() as session:
+        group = await session.scalar(select(ReportGroup).where(ReportGroup.is_active.is_(True)).limit(1))
+    return {"connected": bool(group), "chat_id": group.chat_id if group else None, "title": group.title if group else None}
