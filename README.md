@@ -22,29 +22,8 @@
 
 ---
 
-## ✨ Overview
-
-**NR ONE VPN** یک ربات تلگرام برای فروش و مدیریت سرویس‌های VPN است که توسط **NR-Vortex** توسعه داده می‌شود.
-
-[GitHub Stars](https://github.com/NR-Vortex/NRONE/stargazers) · [GitHub Forks](https://github.com/NR-Vortex/NRONE/network/members) · [GitHub Issues](https://github.com/NR-Vortex/NRONE/issues) · [Latest Release](https://github.com/NR-Vortex/NRONE/releases)
-
-[![GitHub Stars](https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518)](https://github.com/NR-Vortex/NRONE/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square)](https://github.com/NR-Vortex/NRONE/issues)
-[![Latest Release](https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=flat-square&label=release)](https://github.com/NR-Vortex/NRONE/releases)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Nr_onev)
-[![Telegram Group](https://img.shields.io/badge/Telegram-Group-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/NRONESEC)
-[![Sanaei 3x-ui](https://img.shields.io/badge/Panel-Sanaei%203x--ui-263238?style=flat-square)](https://github.com/MHSanaei/3x-ui)
-[![VLESS](https://img.shields.io/badge/Protocol-VLESS-7B1FA2?style=flat-square)](https://www.v2fly.org/)
-
-سامانه‌ی **NR ONE VPN / NR TEAM** یک ربات تلگرام برای فروش، مدیریت و پشتیبانی سرویس‌های VPN است. هسته پروژه با Python و معماری Async ساخته شده و از SQLite، SQLAlchemy Async، aiogram و FastAPI استفاده می‌کند.
-
-NR ONE VPN فروش سرویس‌های VPN را در تلگرام مدیریت می‌کند: از ساخت محصول و ثبت سفارش تا پرداخت، بررسی رسید، مدیریت کیف پول، اتصال پنل و تحویل سرویس.
-
 ## 📚 Contents
 
-- [Overview](#-overview)
 - [Documentation](#-documentation)
 - [Supported Panels](#-supported-panels)
 - [Payment Gateways](#-payment-gateways)
