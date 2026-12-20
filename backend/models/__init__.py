@@ -20,6 +20,7 @@ from backend.models.gift_code import GiftCode
 from backend.models.report_group import ReportGroup
 from backend.models.report_topic import ReportTopic
 from backend.models.bot_setting import BotSetting
+from backend.models.access_control import AdminRole, AdminPermission, AdminRolePermission, AdminAssignment, AdminSession, AuditLog
 
 __all__ = [
     "User",
@@ -44,4 +45,10 @@ __all__ = [
     "ReportGroup",
     "ReportTopic",
     "BotSetting",
+    "AdminRole",
+    "AdminPermission",
+    "AdminRolePermission",
+    "AdminAssignment",
+    "AdminSession",
+    "AuditLog",
 ]

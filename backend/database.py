@@ -45,6 +45,11 @@ async def init_db():
         await connection.run_sync(Base.metadata.create_all)
     await migrate_payment_methods()
     await migrate_products()
+    from backend.services.rbac import seed_rbac
+    async with AsyncSessionLocal() as session:
+        from backend.config import settings
+        await seed_rbac(session, settings.admin_ids_list)
+        await session.commit()
 
 async def migrate_payment_methods():
     async with engine.begin() as connection:
