@@ -6,13 +6,15 @@ SERVICE_NAME="nrone"
 
 usage() {
   echo "NRONE management CLI"
-  echo "Usage: nrone {status|update|backup|logs|restart|help}"
+  echo "Usage: nrone {install|status|update|backup|logs|restart|version|help}"
 }
 
 case "${1:-help}" in
+  install) bash "${APP_DIR}/deploy/install.sh" ;;
   status) systemctl status "${SERVICE_NAME}" --no-pager ;;
   restart) systemctl restart "${SERVICE_NAME}"; systemctl is-active "${SERVICE_NAME}" ;;
   logs) journalctl -u "${SERVICE_NAME}" -f ;;
+  version) cat "${APP_DIR}/VERSION" ;;
   update) APP_DIR="${APP_DIR}" bash "${APP_DIR}/deploy/update.sh" ;;
   backup)
     mkdir -p "${APP_DIR}/backups"
