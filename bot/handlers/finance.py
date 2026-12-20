@@ -27,7 +27,7 @@ async def finance_admin_handler(callback: CallbackQuery):
     await callback.message.edit_text("💰 <b>امور مالی NR TEAM</b>\n\nامور مالی ربات را مدیریت کنید.", reply_markup=finance_keyboard())
     await callback.answer()
 
-@router.callback_query(F.data.in_({"finance_add_balance", "finance_deposits", "finance_transactions", "finance_gifts", "finance_settings"}))
+@router.callback_query(F.data.in_({"finance_add_balance", "finance_deposits", "finance_transactions", "finance_settings"}))
 async def finance_placeholder(callback: CallbackQuery, state: FSMContext):
     if not is_admin(callback.from_user.id):
         await callback.answer("⛔ دسترسی غیرمجاز", show_alert=True); return
@@ -182,10 +182,16 @@ async def deposit_decision(callback: CallbackQuery):
 
 @router.callback_query(F.data == "gift_create")
 async def gift_create(callback: CallbackQuery, state: FSMContext):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
     await state.set_state(FinanceStates.gift_code); await callback.message.edit_text('🎁 کد هدیه را وارد کنید:'); await callback.answer()
 
 @router.callback_query(F.data == "gift_list")
 async def gift_list(callback: CallbackQuery):
+    if not is_admin(callback.from_user.id):
+        await callback.answer("⛔ دسترسی ندارید.", show_alert=True)
+        return
     async with AsyncSessionLocal() as session: gifts=(await session.scalars(select(GiftCode).order_by(GiftCode.id.desc()))).all()
     text='🎁 کدهای هدیه\n\n'+('\n'.join(f'{g.code} | {g.amount:,} تومان | استفاده: {g.used_count}/{g.max_uses} | {"فعال" if g.is_active else "غیرفعال"}' for g in gifts) if gifts else 'کدی ثبت نشده است.')
     await callback.message.edit_text(text,reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🔙 بازگشت',callback_data='finance_gifts')]])); await callback.answer()
