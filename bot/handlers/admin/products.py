@@ -130,7 +130,14 @@ async def add_product_start_fsm(callback: CallbackQuery, state: FSMContext):
     async with AsyncSessionLocal() as session:
         panels = (await session.scalars(select(VpnPanel).where(VpnPanel.is_active.is_(True), VpnPanel.is_connected.is_(True)))).all()
     if not panels:
-        await callback.answer("❌ ابتدا پنل متصل ثبت کنید.", show_alert=True); return
+        await callback.message.edit_text(
+            "⚠️ امکان ساخت محصول وجود ندارد.\n\n"
+            "ابتدا از بخش «🖥 تنظیم پنل VPN» یک پنل Sanaei را ثبت و تست اتصال کنید.\n"
+            "بعد از سبز شدن وضعیت اتصال، دوباره به ساخت محصول برگردید.",
+            reply_markup=category_management_keyboard(code, True),
+        )
+        await callback.answer("ابتدا یک پنل فعال و متصل ثبت کنید.", show_alert=True)
+        return
     await state.clear(); await state.update_data(service_type=code, panel_ids=[p.id for p in panels]); await state.set_state(ProductStates.name)
     await callback.message.edit_text(f"➕ ساخت محصول {CATEGORIES[code]}\n\nنام محصول را وارد کنید:"); await callback.answer()
 
