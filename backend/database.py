@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import text
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -39,17 +40,20 @@ async def get_db():
 
 
 async def init_db():
-    # Import all models before create_all so every table is registered.
-    import backend.models  # noqa: F401
-    async with engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
-    await migrate_payment_methods()
-    await migrate_products()
-    from backend.services.rbac import seed_rbac
-    async with AsyncSessionLocal() as session:
-        from backend.config import settings
-        await seed_rbac(session, settings.admin_ids_list)
-        await session.commit()
+    """Initialize runtime database state.
+
+    Schema creation is intentionally not performed here. Production and normal
+    startup must run ``alembic upgrade head`` first. The opt-in escape hatch is
+    limited to local development and must be explicitly enabled.
+    """
+    if os.getenv("NRONE_DEV_AUTO_CREATE_SCHEMA") == "1":
+        import backend.models  # noqa: F401
+        async with engine.begin() as connection:
+            await connection.run_sync(Base.metadata.create_all)
+        await migrate_payment_methods()
+        await migrate_products()
+    # RBAC seeding is also an explicit deployment step after migrations. This
+    # prevents a broken/empty schema from being silently created at startup.
 
 async def migrate_payment_methods():
     async with engine.begin() as connection:

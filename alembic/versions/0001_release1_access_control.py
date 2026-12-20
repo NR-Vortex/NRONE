@@ -7,12 +7,20 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = "0001_release1"
-down_revision = None
+down_revision = "0000_schema_baseline"
 branch_labels = None
 depends_on = None
 
 
 def upgrade():
+    # 0000 creates these tables on a fresh install. Keep this revision
+    # idempotent for databases stamped at the baseline after pre-Alembic
+    # schema verification.
+    from sqlalchemy import inspect
+    if inspect(op.get_bind()).has_table("admin_roles"):
+        op.execute("CREATE TRIGGER IF NOT EXISTS audit_logs_no_update BEFORE UPDATE ON audit_logs BEGIN SELECT RAISE(ABORT, 'audit logs are append-only'); END")
+        op.execute("CREATE TRIGGER IF NOT EXISTS audit_logs_no_delete BEFORE DELETE ON audit_logs BEGIN SELECT RAISE(ABORT, 'audit logs are append-only'); END")
+        return
     op.create_table("admin_roles",
         sa.Column("id", sa.Integer(), primary_key=True),
         sa.Column("name", sa.String(50), nullable=False, unique=True),
@@ -65,6 +73,8 @@ def upgrade():
     op.create_index("ix_audit_logs_actor_telegram_id", "audit_logs", ["actor_telegram_id"])
     op.create_index("ix_audit_logs_action", "audit_logs", ["action"])
     op.create_index("ix_audit_logs_created_at", "audit_logs", ["created_at"])
+    op.execute("CREATE TRIGGER IF NOT EXISTS audit_logs_no_update BEFORE UPDATE ON audit_logs BEGIN SELECT RAISE(ABORT, 'audit logs are append-only'); END")
+    op.execute("CREATE TRIGGER IF NOT EXISTS audit_logs_no_delete BEFORE DELETE ON audit_logs BEGIN SELECT RAISE(ABORT, 'audit logs are append-only'); END")
 
 
 def downgrade():

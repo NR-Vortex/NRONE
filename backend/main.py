@@ -13,7 +13,6 @@ from sqlalchemy import func, select
 from backend.config import settings
 from backend.database import init_db, close_db
 from backend.database import AsyncSessionLocal
-from backend.config import is_admin
 from backend.models import User, Product, Subscription, WalletTransaction, GiftCode, SupportTicket, ReportGroup, BotSetting, AdminRole, AdminPermission, AdminAssignment, AuditLog
 from backend.services.rbac import has_permission
 from backend.services.webapp_auth import create_admin_session, get_admin_session, revoke_admin_session
@@ -46,7 +45,7 @@ class SettingUpdate(BaseModel):
 
 
 @app.post("/api/auth/admin/login")
-async def admin_login(x_telegram_init_data: str | None = Header(default=None)):
+async def admin_login(x_telegram_init_data: str | None = Header(default=None, alias="X-Telegram-Init-Data")):
     async with AsyncSessionLocal() as session:
         try:
             token, telegram_id = await create_admin_session(session, x_telegram_init_data or "")
@@ -218,7 +217,7 @@ async def admin_tickets(x_telegram_init_data: str | None = Header(default=None, 
 
 @app.get("/api/admin/report-group")
 async def admin_report_group(x_telegram_init_data: str | None = Header(default=None, alias="X-Admin-Session")):
-    require_admin(x_telegram_init_data)
+    await require_admin(x_telegram_init_data)
     async with AsyncSessionLocal() as session:
         group = await session.scalar(select(ReportGroup).where(ReportGroup.is_active.is_(True)).limit(1))
     return {"connected": bool(group), "chat_id": group.chat_id if group else None, "title": group.title if group else None}

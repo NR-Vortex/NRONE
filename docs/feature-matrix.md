@@ -2,6 +2,16 @@
 
 Release 0 audit based on the current repository. This document is intentionally conservative: `Partial` means the code exists but is not production-complete.
 
+## Release 1 correction status
+
+| Area | Status | Notes |
+|---|---|---|
+| Alembic baseline and startup safety | Implemented, unverified locally | Startup no longer runs `create_all`; existing DB stamp procedure documented |
+| Telegram WebApp sessions | Implemented, unverified locally | HMAC, age/future checks, hashed short-lived sessions and revocation |
+| Audit integrity | Implemented, unverified locally | Recursive redaction and append-only SQLite triggers |
+| RBAC handler migration | In progress | Legacy Telegram handlers still contain scattered checks |
+| Automated verification | Not run locally | Python executable unavailable in current environment |
+
 | Domain | Current state | Target release | Main gap |
 |---|---|---|---|
 | Database | Partial | R1 | No versioned migration system; `create_all` is still used |
