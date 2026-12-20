@@ -1,20 +1,26 @@
+<div align="center">
+
 # 🤖 NR ONE VPN
 
-### A Telegram bot for selling VPN services with automated management and VLESS delivery.
+### A Telegram bot for selling VPN services, with automated VLESS service management.
 
-<p align="center">
-  <a href="https://t.me/Nr_onev"><img src="https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
-  <a href="https://t.me/NRONESEC"><img src="https://img.shields.io/badge/Telegram-Group-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Group"></a>
-  <a href="https://github.com/NR-Vortex/NRONE/releases"><img src="https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=for-the-badge&label=Release" alt="Latest Release"></a>
-</p>
+<a href="https://t.me/Nr_onev"><img src="https://img.shields.io/badge/TELEGRAM-CHANNEL-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
+<a href="https://t.me/NRONESEC"><img src="https://img.shields.io/badge/TELEGRAM-GROUP-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Group"></a>
+<a href="https://github.com/NR-Vortex/NRONE#readme"><img src="https://img.shields.io/badge/📖-DOCUMENTATION-38BDF8?style=for-the-badge" alt="Documentation"></a>
 
-<p align="center">
-  <a href="https://github.com/NR-Vortex/NRONE/stargazers"><img src="https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&color=f5c518" alt="Stars"></a>
-  <a href="https://github.com/NR-Vortex/NRONE/network/members"><img src="https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square" alt="Forks"></a>
-  <a href="https://github.com/NR-Vortex/NRONE/issues"><img src="https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square" alt="Issues"></a>
-</p>
+<br>
 
-**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[📖 مستندات](https://github.com/NR-Vortex/NRONE#readme)** · **[📢 کانال](https://t.me/Nr_onev)** · **[👥 گروه](https://t.me/NRONESEC)**
+<a href="https://github.com/NR-Vortex/NRONE/stargazers"><img src="https://img.shields.io/github/stars/NR-Vortex/NRONE?style=flat-square&label=stars&color=f5c518" alt="Stars"></a>
+<a href="https://github.com/NR-Vortex/NRONE/network/members"><img src="https://img.shields.io/github/forks/NR-Vortex/NRONE?style=flat-square&label=forks" alt="Forks"></a>
+<a href="https://github.com/NR-Vortex/NRONE/issues"><img src="https://img.shields.io/github/issues/NR-Vortex/NRONE?style=flat-square&label=issues" alt="Issues"></a>
+<a href="https://github.com/NR-Vortex/NRONE/releases"><img src="https://img.shields.io/github/v/release/NR-Vortex/NRONE?style=flat-square&label=release" alt="Release"></a>
+<a href="https://github.com/NR-Vortex/NRONE"><img src="https://img.shields.io/badge/license-not--specified-lightgrey?style=flat-square" alt="License not specified"></a>
+
+<br>
+
+**[📦 نصب مستقیم](https://raw.githubusercontent.com/NR-Vortex/NRONE/master/deploy/install.sh)** · **[🚀 نسخه‌ها](https://github.com/NR-Vortex/NRONE/releases)** · **[🐞 گزارش خطا](https://github.com/NR-Vortex/NRONE/issues)**
+
+</div>
 
 ---
 
